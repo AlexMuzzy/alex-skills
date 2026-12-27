@@ -38,8 +38,10 @@ To preview or remove links:
 | [`verify-mobile`](./skills/verify-mobile/SKILL.md) | Auto / Manual | Abstract iOS/Android/Watch device verification lifecycle using bound device tools, `.agents/verify.md`, and local `credsFile`. |
 | [`visual-review-pr`](./skills/visual-review-pr/SKILL.md) | Manual (`/visual-review-pr`) | End-to-end visual proof and independent cross-model PR review: before/after captures, tabbed dark-mode-safe HTML comparison, fresh cross-vendor code review, and screenshot refresh after fixes. |
 | [`interrogate`](./skills/interrogate/SKILL.md) | Manual (`/interrogate`) | Adversarial cross-model review where only findings proven by a failing command or repro survive. |
+| [`blast-radius`](./skills/blast-radius/SKILL.md) | Manual (`/blast-radius`) | Uncover indirect breakage beyond grep and prove load-bearing safety assumptions by running real code. |
+| [`benchmark-checklist`](./skills/benchmark-checklist/SKILL.md) | Manual (`/benchmark-checklist`) | 7-point verification gate before trusting or reporting latency, cold-start, or speedup numbers. |
 | [`ketchup`](./skills/ketchup/SKILL.md) | Manual (`/ketchup`) | Plain-language catch-up on what changed since your last message, inline visuals first, with every pending call decidable from the reply alone. |
-| [`correct`](./skills/correct/SKILL.md) | Manual (`/correct`) | Turn repeated agent mistakes into durable repo guardrails at the highest layer that works: architecture, types, lint, test, then docs last. |
+| [`correct`](./skills/correct/SKILL.md) | Manual (`/correct`) | Turn repeated agent mistakes or proactive boundary audits (`/correct audit`) into durable repo guardrails: architecture, types, lint, test, then docs last. |
 | [`reflect`](./skills/reflect/SKILL.md) | Manual (`/reflect`) | Mine the active session for durable lessons and propose concrete edits to existing skills. |
 
 ## Project verification pattern (`.agents/verify.md` + `credsFile`)

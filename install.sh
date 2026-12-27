@@ -51,6 +51,16 @@ install_skills() {
     echo "Target: $target_root"
     if [[ ! -d "$target_root" ]]; then
       run mkdir -p "$target_root"
+    else
+      # Prune dangling symlinks pointing into a deleted/renamed skill in this repo.
+      for entry in "$target_root"/*; do
+        [[ -L "$entry" && ! -e "$entry" ]] || continue
+        current="$(readlink "$entry")"
+        if [[ "$current" == "$SKILLS_DIR/"* ]]; then
+          echo "  prune   $(basename "$entry") (target removed)"
+          run rm "$entry"
+        fi
+      done
     fi
 
     for skill_path in "$SKILLS_DIR"/*/; do

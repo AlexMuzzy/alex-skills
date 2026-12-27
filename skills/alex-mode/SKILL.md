@@ -44,17 +44,19 @@ Match the model and harness to the job. In T3 Code, call `orchestrator_capabilit
 
 ## Routing to Playbooks & Skills
 
-Match the task to a playbook under `playbooks/` and put its steps in your checklist first:
+Match the task to a playbook under `playbooks/` and put its steps in your checklist first. Whenever a sibling skill below applies, **read `../<name>/SKILL.md` directly and follow it** (sibling workflow skills use `disable-model-invocation: true`, so reading the file directly works cleanly across Claude Code, Codex, and Antigravity):
 
 - **Bug fix** → `playbooks/bug-fix.md`
 - **Multi-PR / parallel workstreams** → `playbooks/autopilot-stack.md`
-- **Visual / UI change ready for review** → **visual-review-pr** (`../visual-review-pr/SKILL.md`)
-- **Adversarial diff or design review** → **interrogate** (`../interrogate/SKILL.md`)
+- **Visual / UI change ready for review** → `../visual-review-pr/SKILL.md`
+- **Adversarial diff or design review** → `../interrogate/SKILL.md`
+- **Change touching shared packages, core UI primitives, migrations, auth/billing, or a deceptively small risky diff** → `../blast-radius/SKILL.md`
+- **Measuring or reporting latency, cold starts, render perf, or runtime/library benchmarks** → `../benchmark-checklist/SKILL.md`
 - **Opening a PR** → `playbooks/opening-a-pr.md` (run at the end of every code playbook)
 - **Worktree / simulator cleanup** → `playbooks/worktree-cleanup.md`
-- **Catching up after stepping away / on mobile** → **ketchup** (`../ketchup/SKILL.md`)
-- **Fixing recurring agent mistakes** → **correct** (`../correct/SKILL.md`)
-- **Capturing session lessons into skills** → **reflect** (`../reflect/SKILL.md`)
+- **Catching up after stepping away / on mobile** → `../ketchup/SKILL.md`
+- **Fixing recurring agent mistakes or proactively auditing codebase boundaries** → `../correct/SKILL.md`
+- **Capturing session lessons into skills** → `../reflect/SKILL.md`
 
 ## Reply Style
 
