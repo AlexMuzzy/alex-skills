@@ -20,7 +20,13 @@ cd ~/dev/alex-skills
 - `~/.agents/skills/<name>` (Codex / Agent Skills)
 - `~/.gemini/config/skills/<name>` (Antigravity)
 
-Global symlinks keep every project and every isolated git worktree in sync automatically, and `git pull` updates all harnesses at once. Existing non-symlink directories are never overwritten.
+It also links the thin opt-in router rule [`rules/alex-skills-router.md`](./rules/alex-skills-router.md) into:
+
+- `~/.claude/rules/alex-skills-router.md` (Claude Code)
+- `~/.gemini/config/GEMINI.md` (Antigravity)
+- `~/.codex/AGENTS.md` (Codex — only when absent or empty)
+
+This keeps manual skills strictly opt-in while ensuring `$alex-mode` and `/alex-mode` (and sibling skills) resolve cleanly from disk across every harness, repo, worktree, `/compact`, and provider switch. Existing non-empty, non-symlink files are never overwritten.
 
 To preview or remove links:
 
@@ -33,7 +39,7 @@ To preview or remove links:
 
 | Skill | Invocation | Purpose |
 |---|---|---|
-| [`alex-mode`](./skills/alex-mode/SKILL.md) | Manual (`/alex-mode`) | Personal router, core principles, `worker.md` delegate rules, and playbooks (`bug-fix`, `autopilot-stack`, `worktree-cleanup`, `opening-a-pr`). |
+| [`alex-mode`](./skills/alex-mode/SKILL.md) | Manual (`/alex-mode` or `$alex-mode`) | Personal router, core principles, `worker.md` delegate rules, and playbooks (`investigation`, `bug-fix`, `feature`, `session-pickup`, `autopilot-stack`, `opening-a-pr`, `worktree-cleanup`). |
 | [`verify-web`](./skills/verify-web/SKILL.md) | Auto / Manual | Abstract web verification lifecycle: read or bootstrap `.agents/verify.md`, load local `credsFile`, launch, doctor, drive real flows, capture evidence outside Git, tear down cleanly. |
 | [`verify-mobile`](./skills/verify-mobile/SKILL.md) | Auto / Manual | Abstract iOS/Android/Watch device verification lifecycle using bound device tools, `.agents/verify.md`, and local `credsFile`. |
 | [`visual-review-pr`](./skills/visual-review-pr/SKILL.md) | Manual (`/visual-review-pr`) | End-to-end visual proof and independent cross-model PR review: before/after captures, tabbed dark-mode-safe HTML comparison, fresh cross-vendor code review, and screenshot refresh after fixes. |

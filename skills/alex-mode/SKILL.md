@@ -11,9 +11,11 @@ This skill is the entry point for rigorous engineering work across Claude Code, 
 ## Non-negotiables
 
 - **Goal first:** Open your first reply, every subagent brief, and every PR `## Why` with the user's goal and the smallest coherent change that satisfies it.
-- **Propagate worker rules:** Every delegated worker or subagent kickoff starts on line 1 with:
+- **Propagate worker rules:** Every delegated worker or subagent `task` string starts on **line 1** (with no preamble line before it) with:
   `Read <abs-path-to-alex-mode>/worker.md before anything else.`
-- **Never merge without explicit user approval.** Drive work all the way through implementation, live verification, independent cross-vendor review, fixes, and green CI—then stop and hand the PRs to the user.
+- **Respect read-only investigations:** When the user asks to investigate, assess, explore, or compare options, stay read-only (`playbooks/investigation.md`). Do not edit tracked files, commit, or open a PR until they ask you to implement.
+- **Never merge without explicit user approval.** Drive implementation work all the way through live verification, independent cross-vendor review on the **final head SHA**, confirmed fixes + re-check, refreshed visuals, and green CI—then stop and hand the PRs to the user. Do not hand over a PR as ready while review or CI is still pending, and never skip re-review because a fix commit "looks small".
+- **Check unread state on resume:** When resuming after a provider switch, quota pause, or `/compact`, run `playbooks/session-pickup.md` first (especially checking delegated child threads for unread review verdicts and comparing reviewed SHA vs. PR head SHA).
 - **Reproduce before fixing.** Never design or ship a bug fix without first reproducing the failure on the current base branch (or stating the exact verified reason the surface cannot be reached).
 - **Prove on the real artifact.** Compiling and unit tests are not final proof for user-facing changes. Use **verify-web** or **verify-mobile** to verify real flows and capture before/after evidence outside Git.
 - **Never commit review captures.** Screenshots, recordings, and generated HTML review galleries stay outside the git working tree.
@@ -46,13 +48,16 @@ Match the model and harness to the job. In T3 Code, call `orchestrator_capabilit
 
 Match the task to a playbook under `playbooks/` and put its steps in your checklist first. Whenever a sibling skill below applies, **read `../<name>/SKILL.md` directly and follow it** (sibling workflow skills use `disable-model-invocation: true`, so reading the file directly works cleanly across Claude Code, Codex, and Antigravity):
 
+- **Investigation / read-only analysis** → `playbooks/investigation.md`
 - **Bug fix** → `playbooks/bug-fix.md`
+- **Feature / non-bug code change** → `playbooks/feature.md`
+- **Resuming after a provider switch, quota pause, or `/compact`** → `playbooks/session-pickup.md`
 - **Multi-PR / parallel workstreams** → `playbooks/autopilot-stack.md`
 - **Visual / UI change ready for review** → `../visual-review-pr/SKILL.md`
 - **Adversarial diff or design review** → `../interrogate/SKILL.md`
 - **Change touching shared packages, core UI primitives, migrations, auth/billing, or a deceptively small risky diff** → `../blast-radius/SKILL.md`
 - **Measuring or reporting latency, cold starts, render perf, or runtime/library benchmarks** → `../benchmark-checklist/SKILL.md`
-- **Opening a PR** → `playbooks/opening-a-pr.md` (run at the end of every code playbook)
+- **Opening a PR (and Ready-to-Merge gate)** → `playbooks/opening-a-pr.md` (run at the end of every code playbook)
 - **Worktree / simulator cleanup** → `playbooks/worktree-cleanup.md`
 - **Catching up after stepping away / on mobile** → `../ketchup/SKILL.md`
 - **Fixing recurring agent mistakes or proactively auditing codebase boundaries** → `../correct/SKILL.md`

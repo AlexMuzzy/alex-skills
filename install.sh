@@ -3,11 +3,19 @@ set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SKILLS_DIR="$REPO_DIR/skills"
+RULES_DIR="$REPO_DIR/rules"
+ROUTER_RULE="$RULES_DIR/alex-skills-router.md"
 
 TARGETS=(
   "$HOME/.claude/skills"
   "$HOME/.agents/skills"
   "$HOME/.gemini/config/skills"
+)
+
+RULE_TARGETS=(
+  "$HOME/.claude/rules/alex-skills-router.md"
+  "$HOME/.gemini/config/GEMINI.md"
+  "$HOME/.codex/AGENTS.md"
 )
 
 MODE="install"
@@ -19,7 +27,9 @@ Usage: ./install.sh [--uninstall] [--dry-run]
 
 Symlinks every skill under skills/<name>/ into the global discovery directories
 for Claude Code (~/.claude/skills), Codex / Agent Skills (~/.agents/skills),
-and Antigravity (~/.gemini/config/skills).
+and Antigravity (~/.gemini/config/skills), plus the opt-in router rule into
+~/.claude/rules/alex-skills-router.md, ~/.gemini/config/GEMINI.md, and
+~/.codex/AGENTS.md (never overwriting non-empty user files).
 
 Options:
   --uninstall  Remove symlinks managed by this repository
@@ -86,6 +96,31 @@ install_skills() {
       fi
     done
   done
+  echo "Global opt-in router rules:"
+  for dest in "${RULE_TARGETS[@]}"; do
+    dest_dir="$(dirname "$dest")"
+    if [[ ! -d "$dest_dir" ]]; then
+      run mkdir -p "$dest_dir"
+    fi
+
+    if [[ -L "$dest" ]]; then
+      current="$(readlink "$dest")"
+      if [[ "$current" == "$ROUTER_RULE" ]]; then
+        echo "  ok      $dest"
+      else
+        echo "  update  $dest ($current -> $ROUTER_RULE)"
+        run ln -sfn "$ROUTER_RULE" "$dest"
+      fi
+    elif [[ -f "$dest" && ! -s "$dest" ]]; then
+      echo "  link    $dest -> $ROUTER_RULE (replaced empty file)"
+      run ln -sfn "$ROUTER_RULE" "$dest"
+    elif [[ -e "$dest" ]]; then
+      echo "  skip    $dest (exists and is non-empty; include $ROUTER_RULE manually)"
+    else
+      echo "  link    $dest -> $ROUTER_RULE"
+      run ln -s "$ROUTER_RULE" "$dest"
+    fi
+  done
 }
 
 uninstall_skills() {
@@ -101,6 +136,16 @@ uninstall_skills() {
         run rm "$entry"
       fi
     done
+  done
+
+  echo "Global opt-in router rules:"
+  for dest in "${RULE_TARGETS[@]}"; do
+    [[ -L "$dest" ]] || continue
+    current="$(readlink "$dest")"
+    if [[ "$current" == "$RULES_DIR/"* ]]; then
+      echo "  unlink  $dest"
+      run rm "$dest"
+    fi
   done
 }
 

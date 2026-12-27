@@ -17,6 +17,6 @@ Every shipped line must trace to runtime evidence. Do not ship speculative belt-
    - Re-run the original reproduction step and confirm it now passes.
    - Run targeted tests, typecheck, and lint/format checks.
    - Capture before/after evidence outside Git if the fix is visual.
-6. **Open or update the PR** per `playbooks/opening-a-pr.md`.
+6. **Open or update the PR and complete the Ready-to-Merge gate** per `playbooks/opening-a-pr.md` (cross-vendor review on final head SHA, confirmed fixes + re-check, refreshed visuals, green CI, hard stop before merge).
 
 **Reply:** What was broken, root cause, fix, failing-then-passing verification evidence, and any remaining verification gaps.
