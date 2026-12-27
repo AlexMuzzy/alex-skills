@@ -41,7 +41,6 @@ To preview or remove links:
 | [`ketchup`](./skills/ketchup/SKILL.md) | Manual (`/ketchup`) | Plain-language catch-up on what changed since your last message, inline visuals first, with every pending call decidable from the reply alone. |
 | [`correct`](./skills/correct/SKILL.md) | Manual (`/correct`) | Turn repeated agent mistakes into durable repo guardrails at the highest layer that works: architecture, types, lint, test, then docs last. |
 | [`reflect`](./skills/reflect/SKILL.md) | Manual (`/reflect`) | Mine the active session for durable lessons and propose concrete edits to existing skills. |
-| [`apple-design`](./skills/apple-design/SKILL.md) | Auto | Apple HIG / fluid interface motion, springs, gestures, materials, typography, and craft reference. |
 
 ## Project verification pattern (`.agents/verify.md` + `credsFile`)
 
